@@ -141,7 +141,8 @@
         return sprintf('%02d', intdiv((int) $timestamp->format('Y'), 100));
       },
       '%g' => function ($timestamp) {
-        return substr($timestamp->format('o'), -2);
+        // Last two digits of the ISO-8601 year, padded with a leading zero
+        return sprintf('%02d', abs((int) $timestamp->format('o')) % 100);
       },
       '%G' => 'o',
       '%y' => 'y',
