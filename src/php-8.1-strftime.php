@@ -206,12 +206,12 @@
 
       switch ($prefix) {
         case '_':
-          // replace leading zeros with spaces but keep last char if also zero
-          return preg_replace('/\G0(?=.)/', ' ', $result);
+          // replace leading zeros with spaces but keep the last digit if also zero
+          return preg_replace('/\G0(?=\d)/', ' ', $result);
         case '#':
         case '-':
-          // remove leading zeros but keep last char if also zero
-          return preg_replace('/^[0\s]+(?=.)/', '', $result);
+          // remove leading zeros but keep the last digit if also zero
+          return preg_replace('/^[0\s]+(?=\d)/', '', $result);
       }
 
       return $result;
