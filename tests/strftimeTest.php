@@ -123,6 +123,18 @@
       $result = strftime('%g', '20220306 13:02:03');
       $this->assertEquals('22', $result, '%g: Two digit representation of the year going by ISO-8601:1988 standards (see %V)');
 
+      $result = strftime('%g', new DateTime('0005-06-15 00:00:00'));
+      $this->assertEquals('05', $result, '%g: Two digit representation of the ISO-8601 year, padded with a leading zero');
+
+      $result = strftime('%g', new DateTime('2010-01-01 00:00:00'));
+      $this->assertEquals('09', $result, '%g: Two digit representation of the ISO-8601 year, which is 2009 for January 1, 2010');
+
+      $result = strftime('%-g', new DateTime('0005-06-15 00:00:00'));
+      $this->assertEquals('5', $result, '%-g: ISO-8601 year without the leading zero');
+
+      $result = strftime('%_g', new DateTime('0005-06-15 00:00:00'));
+      $this->assertEquals(' 5', $result, '%_g: ISO-8601 year padded with a leading space');
+
       $result = strftime('%G', '20220306 13:02:03');
       $this->assertEquals('2022', $result, '%G: The full four-digit version of %g');
 
