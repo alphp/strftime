@@ -167,6 +167,15 @@
       $result = strftime('%T', '20220306 13:02:03');
       $this->assertEquals('13:02:03', $result, '%T: Same as "%H:%M:%S"');
 
+      $result = strftime('%-R', '20220306 00:08:09');
+      $this->assertEquals('0:08', $result, '%-R: Only the leading zero of the hour is removed');
+
+      $result = strftime('%_R', '20220306 00:08:09');
+      $this->assertEquals(' 0:08', $result, '%_R: Only the leading zero of the hour is replaced by a space');
+
+      $result = strftime('%-T', '20220306 00:08:09');
+      $this->assertEquals('0:08:09', $result, '%-T: Only the leading zero of the hour is removed');
+
       $result = strftime('%X', '20220306 13:02:03', 'en-EN');
       $this->assertThat($result, $this->logicalOr(
         $this->equalTo('1:02:03 PM'),
